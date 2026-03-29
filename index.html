@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kitchen Diagram 2.0</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="board">
+        <header class="title">
+          <div>
+            <p class="eyebrow">Kitchen diagram 2.0</p>
+            <h1>Previsualización frontal de la cocina</h1>
+            <p class="subtitle">
+              Diagrama interactivo de almacenaje con slots válidos, objetos movibles y una jerarquía de uso para ayudarte a decidir qué guardar en cada cajón o armario.
+            </p>
+          </div>
+        </header>
+
+        <section class="planner-panel" aria-label="Resumen del planificador">
+          <article class="planner-card">
+            <strong>Cómo usarlo</strong>
+            <p>Arrastra los objetos entre cajones y armarios. Solo los espacios marcados como almacenaje aceptan elementos.</p>
+          </article>
+          <article class="planner-card">
+            <strong>Jerarquía</strong>
+            <p><span class="tone tone--daily">Diario</span> · <span class="tone tone--regular">Habitual</span> · <span class="tone tone--occasional">Ocasional</span></p>
+          </article>
+          <article class="planner-card planner-card--status">
+            <strong>Estado</strong>
+            <p id="status-message">Mueve un objeto para reorganizar la cocina.</p>
+          </article>
+        </section>
+
+        <section class="kitchen" aria-label="Diagrama frontal de la cocina">
+          <div class="run">
+            <div class="measure-row" aria-hidden="true">
+              <div class="measure">50</div>
+              <div class="measure">400</div>
+              <div class="measure">600</div>
+              <div class="measure">600</div>
+              <div class="measure">400</div>
+              <div class="measure">600</div>
+              <div class="measure">450</div>
+              <div class="measure">50</div>
+              <div class="measure">600</div>
+            </div>
+
+            <div class="walls">
+              <div class="zone-counter counter-span">
+                <div class="counter-number col-2">5</div>
+                <div class="counter-number col-3">6</div>
+                <div class="counter-number col-4">7</div>
+                <div class="counter-number col-5">8</div>
+                <div class="counter-number col-6">9</div>
+                <div class="counter-number col-7">10</div>
+              </div>
+
+              <div class="zone-base col-1 row-base zone-base--empty"></div>
+
+              <div class="zone-base col-2 row-base">
+                <div class="base-layout">
+                  <div
+                    class="drawer drawer-sm storage-slot"
+                    data-slot-id="slot-5-drawer"
+                    data-slot-label="Módulo 5 · Cajón superior"
+                    data-frequency="daily"
+                    data-slot-kind="drawer"
+                  >
+                    <div class="slot-meta">
+                      <span class="slot-kind">Cajón</span>
+                    </div>
+                    <div class="slot-items"></div>
+                  </div>
+
+                  <div
+                    class="door fill storage-slot storage-slot--cabinet"
+                    data-slot-id="slot-5-cabinet"
+                    data-slot-label="Módulo 5 · Armario inferior"
+                    data-frequency="regular"
+                    data-slot-kind="cabinet"
+                  >
+                    <div class="slot-meta">
+                      <span class="slot-kind">Armario</span>
+                    </div>
+                    <div class="slot-items"></div>
+                  </div>
+                </div>
+                <div class="module-desc">1 cajón + 1 armario</div>
+              </div>
+
+              <div class="zone-base col-3 row-base">
+                <div class="base-layout">
+                  <div
+                    class="drawer drawer-sm storage-slot"
+                    data-slot-id="slot-6-top"
+                    data-slot-label="Módulo 6 · Cajón superior"
+                    data-frequency="daily"
+                    data-slot-kind="drawer"
+                  >
+                    <div class="slot-meta">
+                      <span class="slot-kind">Cajón</span>
+                    </div>
+                    <div class="slot-items"></div>
+                  </div>
+
+                  <div
+                    class="drawer drawer-sm storage-slot"
+                    data-slot-id="slot-6-middle"
+                    data-slot-label="Módulo 6 · Cajón medio"
+                    data-frequency="daily"
+                    data-slot-kind="drawer"
+                  >
+                    <div class="slot-meta">
+                      <span class="slot-kind">Cajón</span>
+                    </div>
+                    <div class="slot-items"></div>
+                  </div>
+
+                  <div
+                    class="drawer drawer-md storage-slot"
+                    data-slot-id="slot-6-bottom"
+                    data-slot-label="Módulo 6 · Cajón inferior"
+                    data-frequency="regular"
+                    data-slot-kind="drawer"
+                  >
+                    <div class="slot-meta">
+                      <span class="slot-kind">Cajón</span>
+                    </div>
+                    <div class="slot-items"></div>
+                  </div>
+                </div>
+                <div class="module-desc">3 cajones</div>
+              </div>
+
+              <div class="zone-upper col-3 zone-upper--hood">
+                <div class="hood" title="Hueco 13 · Extractor">
+                  <div class="hood-chimney"></div>
+                  <div class="hood-body">13</div>
+                </div>
+              </div>
+
+              <div class="zone-base col-4 row-base">
+                <div class="appliance fill"></div>
+                <div class="module-number">7</div>
+                <div class="module-desc">Lavadora</div>
+              </div>
+
+              <div class="zone-base col-5 row-base">
+                <div class="base-layout">
+                  <div
+                    class="drawer drawer-sm storage-slot"
+                    data-slot-id="slot-8-top"
+                    data-slot-label="Módulo 8 · Cajón superior"
+                    data-frequency="daily"
+                    data-slot-kind="drawer"
+                  >
+                    <div class="slot-meta">
+                      <span class="slot-kind">Cajón</span>
+                    </div>
+                    <div class="slot-items"></div>
+                  </div>
+
+                  <div
+                    class="drawer drawer-sm storage-slot"
+                    data-slot-id="slot-8-middle"
+                    data-slot-label="Módulo 8 · Cajón medio"
+                    data-frequency="daily"
+                    data-slot-kind="drawer"
+                  >
+                    <div class="slot-meta">
+                      <span class="slot-kind">Cajón</span>
+                    </div>
+                    <div class="slot-items"></div>
+                  </div>
+
+                  <div
+                    class="drawer drawer-md storage-slot"
+                    data-slot-id="slot-8-bottom"
+                    data-slot-label="Módulo 8 · Cajón inferior"
+                    data-frequency="regular"
+                    data-slot-kind="drawer"
+                  >
+                    <div class="slot-meta">
+                      <span class="slot-kind">Cajón</span>
+                    </div>
+                    <div class="slot-items"></div>
+                  </div>
+                </div>
+                <div class="module-desc">3 cajones</div>
+              </div>
+
+              <div class="zone-upper col-5 row-upper">
+                <div
+                  class="cabinet storage-slot"
+                  data-slot-id="slot-14"
+                  data-slot-label="Mueble alto 14"
+                  data-frequency="regular"
+                  data-slot-kind="cabinet"
+                >
+                  <div class="slot-meta slot-meta--upper">
+                    <span class="slot-kind">Armario</span>
+                  </div>
+                  <div class="slot-items"></div>
+                  <span class="cabinet-number">14</span>
+                </div>
+              </div>
+
+              <div class="zone-base col-6 row-base">
+                <div class="base-layout">
+                  <div
+                    class="drawer drawer-md storage-slot"
+                    data-slot-id="slot-9-top"
+                    data-slot-label="Módulo 9 · Cajón superior"
+                    data-frequency="daily"
+                    data-slot-kind="drawer"
+                  >
+                    <div class="slot-meta">
+                      <span class="slot-kind">Cajón</span>
+                    </div>
+                    <div class="slot-items"></div>
+                  </div>
+
+                  <div
+                    class="drawer drawer-md storage-slot"
+                    data-slot-id="slot-9-bottom"
+                    data-slot-label="Módulo 9 · Cajón inferior"
+                    data-frequency="regular"
+                    data-slot-kind="drawer"
+                  >
+                    <div class="slot-meta">
+                      <span class="slot-kind">Cajón</span>
+                    </div>
+                    <div class="slot-items"></div>
+                  </div>
+                </div>
+                <div class="module-desc">Fregadero + 2 cajones</div>
+              </div>
+
+              <div class="zone-upper col-6 row-upper">
+                <div
+                  class="cabinet storage-slot"
+                  data-slot-id="slot-15"
+                  data-slot-label="Mueble alto 15"
+                  data-frequency="regular"
+                  data-slot-kind="cabinet"
+                >
+                  <div class="slot-meta slot-meta--upper">
+                    <span class="slot-kind">Armario</span>
+                  </div>
+                  <div class="slot-items"></div>
+                  <span class="cabinet-number">15</span>
+                </div>
+              </div>
+
+              <div class="zone-base col-7 row-base">
+                <div class="appliance fill"></div>
+                <div class="module-number">10</div>
+                <div class="module-desc">Lavajillas</div>
+              </div>
+
+              <div class="zone-upper col-7 row-upper">
+                <div
+                  class="cabinet storage-slot"
+                  data-slot-id="slot-16"
+                  data-slot-label="Mueble alto 16"
+                  data-frequency="occasional"
+                  data-slot-kind="cabinet"
+                >
+                  <div class="slot-meta slot-meta--upper">
+                    <span class="slot-kind">Armario</span>
+                    
+                  </div>
+                  <div class="slot-items"></div>
+                  <span class="cabinet-number">16</span>
+                </div>
+              </div>
+
+              <div class="zone-base col-8 row-base zone-base--empty"></div>
+
+              <div class="zone-upper col-8 row-upper zone-upper--empty"></div>
+
+              <div class="tall-shell col-9 span-full-height">
+                <div
+                  class="tall-section tall-door tall-top storage-slot storage-slot--cabinet"
+                  data-slot-id="slot-12-top"
+                  data-slot-label="Columna 12 · Armario superior"
+                  data-frequency="occasional"
+                  data-slot-kind="cabinet"
+                >
+                  <div class="slot-meta slot-meta--upper">
+                    <span class="slot-kind">Armario</span>
+                    
+                  </div>
+                  <div class="slot-items"></div>
+                  <div class="tall-number">12</div>
+                </div>
+
+                <div class="tall-section tall-microwave">
+                  <div class="microwave-box" aria-hidden="true"></div>
+                </div>
+
+                <div class="tall-section tall-oven">
+                  <div class="oven-box" aria-hidden="true"></div>
+                </div>
+
+                <div
+                  class="drawer tall-drawer-sm storage-slot"
+                  data-slot-id="slot-12-drawer-top"
+                  data-slot-label="Columna 12 · Cajón superior"
+                  data-frequency="regular"
+                  data-slot-kind="drawer"
+                >
+                  <div class="slot-meta">
+                    <span class="slot-kind">Cajón</span>
+                  </div>
+                  <div class="slot-items"></div>
+                </div>
+
+                <div
+                  class="drawer drawer-fill storage-slot"
+                  data-slot-id="slot-12-drawer-bottom"
+                  data-slot-label="Columna 12 · Cajón inferior"
+                  data-frequency="regular"
+                  data-slot-kind="drawer"
+                >
+                  <div class="slot-meta">
+                    <span class="slot-kind">Cajón</span>
+                  </div>
+                  <div class="slot-items"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          class="inventory-tray storage-slot"
+          data-slot-id="unassigned"
+          data-slot-label="Objetos no colocados"
+          data-frequency="none"
+          data-slot-kind="tray"
+          aria-label="Objetos no colocados"
+        >
+          <header class="inventory-tray__header">
+            <div class="inventory-tray__intro">
+              <div class="inventory-tray__title-row">
+                <h2>Objetos no colocados</h2>
+                <span class="tray-badge" id="tray-count">0 objetos</span>
+              </div>
+              <p>Usa esta bandeja como zona de entrada o para sacar cosas de los módulos.</p>
+            </div>
+            <form class="inventory-tray__form" id="add-item-form">
+              <label class="inventory-tray__field">
+                <span class="sr-only">Nombre del objeto</span>
+                <input
+                  id="item-name"
+                  name="item-name"
+                  type="text"
+                  placeholder="Nuevo objeto"
+                  maxlength="40"
+                  autocomplete="off"
+                />
+              </label>
+              <label class="inventory-tray__field">
+                <span class="sr-only">Frecuencia de uso</span>
+                <select id="item-frequency" name="item-frequency">
+                  <option value="daily">Diario</option>
+                  <option value="regular">Habitual</option>
+                  <option value="occasional">Ocasional</option>
+                </select>
+              </label>
+              <button type="submit" class="inventory-tray__add-button">Añadir</button>
+            </form>
+            <div class="inventory-tray__actions">
+              <button type="button" class="inventory-tray__secondary-button" id="export-json">
+                Exportar JSON
+              </button>
+              <label class="inventory-tray__secondary-button inventory-tray__import-label">
+                <span>Importar JSON</span>
+                <input id="import-json-input" type="file" accept="application/json,.json" hidden />
+              </label>
+            </div>
+          </header>
+          <div class="slot-items inventory-tray__items"></div>
+        </section>
+
+        <section class="legend" aria-label="Leyenda de módulos">
+          <article class="legend-card">
+            <strong>Módulos bajos</strong>
+            <p>4 hueco · 5 cajón+armario · 6 cajones · 7 lavadora · 8 cajones · 9 fregadero · 10 lavavajillas · 11 hueco</p>
+          </article>
+          <article class="legend-card">
+            <strong>Muebles altos</strong>
+            <p>13 extractor · 14 alto 40 · 15 alto 60 · 16 alto 40</p>
+          </article>
+          <article class="legend-card">
+            <strong>Jerarquía sugerida</strong>
+            <p>Diario en zonas accesibles · Habitual en zonas medias · Ocasional en armarios altos y almacenaje de columna.</p>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
